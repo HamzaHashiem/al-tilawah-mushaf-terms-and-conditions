@@ -1,0 +1,85 @@
+:root {
+  --bg: #f7f5ef;
+  --card: #ffffff;
+  --text: #1f2a24;
+  --muted: #5b6b62;
+  --accent: #1f6b4a;
+  --line: #e2ddd0;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121714;
+    --card: #1b221e;
+    --text: #e7ece9;
+    --muted: #a3b2aa;
+    --accent: #6fcf9f;
+    --line: #2c3631;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.75 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+}
+
+body[dir="rtl"] {
+  font-family: "Noto Naskh Arabic", "Segoe UI", Tahoma, "Geeza Pro", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.9;
+}
+
+main {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 24px 18px 48px;
+}
+
+header.top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+  font-size: 0.95em;
+}
+
+header.top nav { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+
+article {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 8px 26px 24px;
+}
+
+h1 { font-size: 1.7em; line-height: 1.35; margin: 18px 0 4px; color: var(--accent); }
+h2 { font-size: 1.2em; margin: 28px 0 6px; padding-top: 12px; border-top: 1px solid var(--line); }
+p, li { margin: 6px 0; }
+ul { padding-inline-start: 1.4em; }
+
+a { color: var(--accent); }
+
+.meta { color: var(--muted); font-size: 0.9em; margin: 0 0 12px; }
+
+.brand { font-weight: 700; color: var(--text); text-decoration: none; }
+
+.cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 18px; }
+.cards section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 6px 20px 16px; }
+.cards h2 { border: 0; padding-top: 0; margin-top: 14px; }
+
+footer { color: var(--muted); font-size: 0.85em; text-align: center; margin-top: 22px; }
+
+@media print {
+  body { background: #fff; color: #000; }
+  header.top, footer { display: none; }
+  article { border: 0; padding: 0; }
+}
